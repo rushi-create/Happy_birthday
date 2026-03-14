@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Beautiful Journey 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="story-page">
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
+    <div class="container">
+        <div class="story-content fade-in">
+            <h1 class="story-title">
+                Our Love Story 💖
+            </h1>
+
+            <div class="gif-container">
+                <div class="gif-glow"></div>
+                <div class="tenor-gif-embed" data-postid="12629573953728339553" data-share-method="host"
+                    data-aspect-ratio="1.00855" data-width="100%">
+                </div>
+            </div>
+            
+
+            <div class="story-text">
+                <p class="verse">
+                    <span class="highlight">From strangers</span> to best friends,<br>
+                    <span class="highlight">From best friends</span> to soulmates ❤️
+                </p>
+                <p class="verse-detail">
+                    Every moment with you is a treasure,<br>
+                    Every mile between us makes my heart grow fonder,<br>
+                    Distance is just a test to see how far love can travel ✨
+                </p>
+            </div>
+
+            <div class="memory-gallery">
+                <h3 class="gallery-title">Our Precious Moments 📸</h3>
+                <div class="photo-grid">
+                    <div class="photo-card" style="animation-delay: 0.1s">
+                        <img src="images/img10.jpeg"
+                            alt="Memory 1">
+                        <div class="photo-overlay">
+                            <span>The one that started it all  💌</span>
+                        </div>
+                    </div>
+                    <div class="photo-card" style="animation-delay: 0.2s">
+                        <img src="images/img8.jpeg"
+                            alt="Memory 2">
+                        <div class="photo-overlay">
+                            <span>Best Times 🌟</span>
+                        </div>
+                    </div>
+                    <div class="photo-card" style="animation-delay: 0.3s">
+                        <img src="images/img9.jpeg"
+                            alt="Memory 3">
+                        <div class="photo-overlay">
+                            <span>Forever Us 💕</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>The Beginning</h4>
+                        <p>When our paths crossed for the first time</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Growing Closer</h4>
+                        <p>Late night talks and endless laughter</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h4>Forever Together</h4>
+                        <p>Another year of you being magnificently, wonderfully you.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="cta-button" onclick="nextPage()">
+                <span class="button-text">Continue to Birthday</span>
+                <span class="button-icon">🎂</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="https://tenor.com/embed.js"></script>
+    <script>
+        function nextPage() {
+            document.querySelector('.story-content').classList.add('fade-out');
+            setTimeout(() => {
+                window.location.href = "cake.html";
+            }, 800);
+        }
+
+        // Animate timeline items on scroll
+        const observerOptions = {
+            threshold: 0.3,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            observer.observe(item);
+        });
+    </script>
+</body>
+
+</html>

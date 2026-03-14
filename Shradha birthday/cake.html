@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love 🎂</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="cake-page">
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <div class="container">
+        <div class="cake-content fade-in">
+            <h1 class="birthday-title">
+                🎂 Happy Birthday Shraddha 🎂
+            </h1>
+
+            <div class="cake-container" style="margin-top: 50px;">
+                <div class="cake" style=" margin-bottom: 40px;">
+                    <div class="cake-layer layer-3">
+                        <div class="cake-decoration"></div>
+                    </div>
+                    <div class="cake-layer layer-2">
+                        <div class="cake-decoration"></div>
+                    </div>
+                    <div class="cake-layer layer-1">
+                        <div class="cake-decoration"></div>
+                    </div>
+
+                    <div class="candle-group" style="padding-bottom: 0px;">
+                        <div class="candle">
+                            <div class="candle-stick"></div>
+                            <div class="flame"></div>
+                        </div>
+                        <div class="candle">
+                            <div class="candle-stick"></div>
+                            <div class="flame"></div>
+                        </div>
+                        <div class="candle">
+                            <div class="candle-stick"></div>
+                            <div class="flame"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="blow-instruction" id="blowText">
+                    Click the cake to blow out the candles! 🎈
+                </p>
+            </div>
+
+            <div class="gif-container">
+                <div class="gif-glow"></div>
+                <div class="tenor-gif-embed" data-postid="11951420229067864601" data-share-method="host"
+                    data-aspect-ratio="1.00855" data-width="100%">
+                </div>
+            </div>
+
+            
+
+
+            <div class="birthday-message">
+                <p class="wish-text">
+                    ✨ May all your dreams come true ✨
+                </p>
+                <p class="promise-text">
+                    I'll always be by your side,<br>
+                    Celebrating you today and every day 💖<br>
+                    Distance can't diminish the love I have for you
+                </p>
+            </div>
+
+            <button class="cta-button hidden" id="giftButton" onclick="openGift()">
+                <span class="button-text">Open Your Special Gift</span>
+                <span class="button-icon">🎁</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="https://tenor.com/embed.js"></script>
+
+    <script>
+        let candlesBlown = false;
+
+        document.querySelector('.cake').addEventListener('click', function () {
+            if (!candlesBlown) {
+                blowCandles();
+            }
+        });
+
+        function blowCandles() {
+            candlesBlown = true;
+            const flames = document.querySelectorAll('.flame');
+            const blowText = document.getElementById('blowText');
+            const giftButton = document.getElementById('giftButton');
+
+            flames.forEach((flame, index) => {
+                setTimeout(() => {
+                    flame.style.animation = 'blowOut 0.5s ease-out forwards';
+                    setTimeout(() => {
+                        flame.style.opacity = '0';
+                    }, 500);
+                }, index * 200);
+            });
+
+            setTimeout(() => {
+                blowText.textContent = '🎉 Yay! Make a wish! 🎉.....Now can you please scroll down to see the gift';
+                createConfetti();
+                giftButton.classList.remove('hidden');
+                giftButton.classList.add('bounce-in');
+            }, 1000);
+        }
+
+        function createConfetti() {
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#ff6b9d', '#c44569', '#ffc048', '#4ecdc4', '#a8e6cf', '#ff8b94'];
+
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                container.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        function openGift() {
+            document.querySelector('.cake-content').classList.add('fade-out');
+            setTimeout(() => {
+                window.location.href = "gift.html";
+            }, 800);
+        }
+    </script>
+</body>
+
+</html>

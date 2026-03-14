@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Shradhaa 💌</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
+    <div class="container">
+        <div class="heart-float">💗</div>
+        <div class="heart-float">💖</div>
+        <div class="heart-float">💕</div>
+
+        <div class="content-wrapper fade-in">
+            <h1 class="main-title">
+                Hey Beautiful ✨
+            </h1>
+
+            <div class="gif-container">
+                <div class="gif-glow"></div>
+                <div class="tenor-gif-embed" data-postid="13779096733021884000" data-share-method="host"
+                    data-aspect-ratio="1.00855" data-width="100%">
+                </div>
+            </div>
+
+           
+
+            <p class="subtitle">
+                To the most creative soul I know — the girl who finds beauty in everything, and turns ordinary things into extraordinary art.<br>
+                I've created something magical just for you...
+            </p>
+
+            <button class="cta-button" onclick="startJourney()">
+                <span class="button-text">Begin Our Journey</span>
+                <span class="button-icon">🎁</span>
+            </button>
+
+            <div class="distance-info">
+                <span class="pulse-dot"></span>
+                Lots of love
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" src="assets/music.mp3" loop></audio>
+
+    <script src="https://tenor.com/embed.js"></script>
+    <script>
+        function startJourney() {
+            const music = document.getElementById("bgMusic");
+            music.play().catch(e => console.log("Audio autoplay prevented"));
+
+            document.querySelector('.content-wrapper').classList.add('fade-out');
+
+            setTimeout(() => {
+                window.location.href = "story.html";
+            }, 800);
+        }
+
+        // Create floating particles
+        function createParticles() {
+            const container = document.querySelector('.container');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+    </script>
+</body>
+
+</html>

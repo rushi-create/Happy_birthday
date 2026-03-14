@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Gift For You 💝</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="gift-page">
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
+    <div class="container">
+        <!-- Question Screen -->
+        <div class="question-screen" id="questionScreen">
+            <div class="question-content fade-in">
+                <h1 class="question-title">
+                    Before you open your gift...
+                </h1>
+                <p class="attempt-text" id="attemptText"></p>
+                <!-- <div class="emotion-gif" id="emotionGif">
+                    <img src="https://tenor.com/cc0FDuYzcoA.gif" alt="Waiting" class="emotion-image">
+                </div> -->
+
+                <div class="emotion-gif" id="emotionGif">
+                    <img src="https://media.tenor.com/z3CNbYIb7wsAAAAi/tkthao219-bubududu.gif" alt="Waiting"
+                        class="emotion-image">
+                </div>
+
+                <h2 class="main-question">
+                    Do you love me? 💕
+                </h2>
+
+                <div class="button-container">
+                    <button class="choice-button yes-button" onclick="handleYes()">
+                        Yes! 💖
+                    </button>
+                    <button class="choice-button no-button" id="noButton" onmouseover="moveButton()"
+                        onclick="moveButton()">
+                        No 💔
+                    </button>
+                </div>
+
+                <!-- <p class="attempt-text" id="attemptText"></p> -->
+            </div>
+        </div>
+
+        <!-- Gift Box Screen -->
+        <div class="giftbox-screen hidden" id="giftboxScreen">
+            <div class="giftbox-content fade-in">
+                <h1 class="gift-title">
+                    Your Special Gift Awaits 🎁
+                </h1>
+
+                <div class="gift-box-container">
+                    <div class="gift-box" id="giftBox" onclick="openGiftBox()">
+                        <div class="box-lid">
+                            <div class="bow"></div>
+                        </div>
+                        <div class="box-base"></div>
+                        <div class="sparkle sparkle-1">✨</div>
+                        <div class="sparkle sparkle-2">✨</div>
+                        <div class="sparkle sparkle-3">✨</div>
+                    </div>
+                </div>
+
+                <p class="tap-instruction">
+                    Tap the gift box to open! 🎀
+                </p>
+            </div>
+        </div>
+
+        <!-- Final Message Screen -->
+        <div class="message-screen hidden" id="messageScreen">
+            <div class="final-message fade-in">
+                <h1 class="message-title">
+                    💝 For My Everything 💝
+                </h1>
+
+                <div class="love-letter">
+                    <div class="letter-content">
+                        <p class="letter-para">
+                            <span class="first-letter">E</span>ven though miles separate us,
+                            my heart beats with yours every single day.
+                        </p>
+                        <p class="letter-para">
+                            You are my sunrise and my moonlight, my reason to smile,
+                            and my forever source of happiness.
+                        </p>
+                        <p class="letter-para">
+                            This distance is temporary, but my love for you is eternal.
+                        </p>
+                        <p class="letter-para signature">
+                            I promise to love you today, tomorrow, and forever 💖
+                        </p>
+                        <p class="letter-sign">
+                            — Krishnaa ❤️
+                        </p>
+                    </div>
+                </div>
+
+                <div class="digital-gifts">
+                    <h3 class="gifts-title">Your Digital Treasures 🎁</h3>
+                    <div class="gift-items">
+                        <div class="gift-item" style="animation-delay: 0.2s">
+                            <div class="gift-icon">💌</div>
+                            <p>365 reasons<br>why I love you</p>
+                        </div>
+                        <div class="gift-item" style="animation-delay: 0.4s">
+                            <div class="gift-icon">🎵</div>
+                            <p>Our special<br>playlist</p>
+                        </div>
+                        <div class="gift-item" style="animation-delay: 0.6s">
+                            <div class="gift-icon">📸</div>
+                            <p>Digital memory<br>scrapbook</p>
+                        </div>
+                        <div class="gift-item" style="animation-delay: 0.8s">
+                            <div class="gift-icon">🌟</div>
+                            <p>Virtual star<br>named after you</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="final-hearts">
+                    <span class="final-heart">💕</span>
+                    <span class="final-heart">💖</span>
+                    <span class="final-heart">💗</span>
+                    <span class="final-heart">💝</span>
+                    <span class="final-heart">💕</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let noButtonAttempts = 0;
+        const sadGifs = [
+            'https://media.tenor.com/rwZ1KmV8ZAoAAAAj/bubu-dudu-sseeyall.gif',
+            'https://media.tenor.com/rwZ1KmV8ZAoAAAAj/bubu-dudu-sseeyall.gif',
+            'https://media.tenor.com/hzbQakIKSooAAAAi/heart-broken-sad.giff',
+            'https://media.tenor.com/Q9VuGIKQqEMAAAAi/love-bear.gif'
+        ];
+        const happyGif = 'https://media.tenor.com/WiQQRwR2QFAAAAAi/cute-panda.gif';
+        const defaultGif = 'https://media.tenor.com/z3CNbYIb7wsAAAAi/tkthao219-bubududu.gif';
+
+        function moveButton() {
+            const button = document.getElementById('noButton');
+            const container = document.querySelector('.button-container');
+            const attemptText = document.getElementById('attemptText');
+            const emotionGif = document.querySelector('.emotion-image');
+
+            noButtonAttempts++;
+
+            const randomSadGif = sadGifs[Math.floor(Math.random() * sadGifs.length)];
+            emotionGif.src = randomSadGif;
+
+            const messages = [
+                "Please...? 🥺",
+                "Are you sure? 😢",
+                "You're breaking my heart... 💔",
+                "Just one yes? 🥹",
+                "I know you love me... 😊"
+            ];
+            attemptText.textContent = messages[Math.min(noButtonAttempts - 1, messages.length - 1)];
+            attemptText.classList.add('shake');
+            setTimeout(() => attemptText.classList.remove('shake'), 500);
+
+            const maxX = container.offsetWidth - button.offsetWidth - 20;
+            const maxY = container.offsetHeight - button.offsetHeight - 20;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            button.style.position = 'absolute';
+            button.style.left = randomX + 'px';
+            button.style.top = randomY + 'px';
+            button.style.transform = 'scale(0.9)';
+
+            setTimeout(() => {
+                button.style.transform = 'scale(1)';
+            }, 100);
+        }
+
+        function handleYes() {
+            const emotionGif = document.querySelector('.emotion-image');
+            emotionGif.src = 'https://media.tenor.com/WiQQRwR2QFAAAAAi/cute-panda.gif';
+
+            setTimeout(() => {
+                document.getElementById('questionScreen').classList.add('fade-out');
+                setTimeout(() => {
+                    document.getElementById('questionScreen').classList.add('hidden');
+                    document.getElementById('giftboxScreen').classList.remove('hidden');
+                }, 800);
+            }, 1500);
+        }
+
+        function openGiftBox() {
+            const giftBox = document.getElementById('giftBox');
+            const lid = document.querySelector('.box-lid');
+
+            giftBox.classList.add('opening');
+            lid.style.animation = 'lidOpen 1s ease-out forwards';
+
+            // Create explosion of hearts
+            for (let i = 0; i < 30; i++) {
+                createFloatingHeart();
+            }
+
+            setTimeout(() => {
+                document.getElementById('giftboxScreen').classList.add('fade-out');
+                setTimeout(() => {
+                    document.getElementById('giftboxScreen').classList.add('hidden');
+                    document.getElementById('messageScreen').classList.remove('hidden');
+                }, 800);
+            }, 2000);
+        }
+
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.textContent = ['💕', '💖', '💗', '💝'][Math.floor(Math.random() * 4)];
+            heart.style.left = (Math.random() * 100) + '%';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.querySelector('.container').appendChild(heart);
+
+            setTimeout(() => heart.remove(), 5000);
+        }
+    </script>
+</body>
+
+</html>
